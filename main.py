@@ -4,7 +4,7 @@ from asyncio import Lock
 from src.Leaderboard import Leaderboard
 from src.config import DISCORD_TOKEN, COMMAND_PREFIX
 from src.utils import build_embed, build_leaderboard_embed, check_validity_of_config
-from src.schedule import scheduler, run_schedule
+from src.schedule import scheduler, run_schedule, init_scheduler
 from src.register import run_register
 from src.start import run_start
 from src.stats import run_stats
@@ -21,6 +21,7 @@ data_mutex = Lock()
 
 @bot.event
 async def on_ready():
+    await init_scheduler()
     info(f'logged in as {bot.user}')
     scheduler.remove_all_jobs()
 
