@@ -39,16 +39,16 @@ class Player:
         return "```\n{}```".format("\n".join(ls))
 
     def build_averages(self):
-        ttf_list = [x.part2_time for x in self.days if x.part2_time]
+        ttf_list = [x.part2_time for x in self.days if x.part2_time is not None]
         if (len(ttf_list) == 0):
             debug(f"{self.name} has no completed days, skipping")
             return ("N/A", "N/A", "N/A")
         average_ttf = sum(ttf_list,datetime.timedelta()) / len(ttf_list)
 
-        part_one_ttf_list = [x.part1_time for x in self.days if x.part1_time]
+        part_one_ttf_list = [x.part1_time for x in self.days if x.part1_time is not None]
         part_one_ttf = sum(part_one_ttf_list,datetime.timedelta()) / len(part_one_ttf_list)
         
-        part_two_ttf_list = [x.part2_time_delta for x in self.days if x.part2_time]
+        part_two_ttf_list = [x.part2_time_delta for x in self.days if x.part2_time is not None]
         part_two_ttf = sum(part_two_ttf_list,datetime.timedelta()) / len(part_two_ttf_list)
         
         return str(average_ttf).split(".")[0], str(part_one_ttf).split(".")[0], str(part_two_ttf).split(".")[0]

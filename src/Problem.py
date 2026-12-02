@@ -16,14 +16,12 @@ class Problem:
         debug(f"problem {self.day} parsed")
 
     def parse_dict(self, problem: Optional[dict]):
-        self.start_time = datetime(year=YEAR, month=12, day=self.day, hour=0, tzinfo=EST)
+        self.start_time = EST.localize(datetime(year=YEAR, month=12, day=self.day))
         if problem:
-            #NOTE: THE MINUS 240 part is because for unknown reasons the Advent of Code API returns dates 4 minutes ahead
-            self.part1_finish_time = datetime.fromtimestamp(problem['1']['get_star_ts'] - 240, tz=UTC)
+            self.part1_finish_time = datetime.fromtimestamp(problem['1']['get_star_ts'], tz=UTC)
             self.parts_finished = 1
             if '2' in problem:
-                #NOTE: THE MINUS 240 part is because for unknown reasons the Advent of Code API returns dates 4 minutes ahead
-                self.part2_finish_time = datetime.fromtimestamp(problem['2']['get_star_ts'] - 240, tz=UTC)
+                self.part2_finish_time = datetime.fromtimestamp(problem['2']['get_star_ts'], tz=UTC)
                 self.parts_finished = 2
 
     @property
@@ -47,9 +45,9 @@ class Problem:
     @property
     def breakdown(self):
         toSend = [str(self.day)]
-        if self.part1_time:
+        if self.part1_time is not None:
             toSend.append(str(self.part1_time))
-        if self.part2_time:
+        if self.part2_time is not None:
             toSend.append(str(self.part2_time_delta))
         return toSend
 
